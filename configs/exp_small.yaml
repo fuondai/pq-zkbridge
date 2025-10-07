@@ -1,0 +1,47 @@
+# Small/Fast experiment configuration for PQ-ZKBridge
+# Suitable for quick testing and development
+
+experiment:
+  name: "pq_zkbridge_small"
+  description: "Fast test configuration with reduced parameters"
+  
+lattice_params:
+  # Dilithium-2 style parameters (NIST Level 2)
+  n: 256                    # Ring dimension (polynomial degree)
+  q: 8380417                # Modulus
+  d: 13                     # Dropped bits
+  gamma1: 131072            # Challenge range
+  gamma2: 95232             # Low-order rounding range
+  k: 4                      # Module rank (rows)
+  l: 4                      # Module rank (cols)
+  eta: 2                    # Secret key range
+  beta: 78                  # Maximum coefficient of w1
+  omega: 80                 # Weight of c
+  
+consensus:
+  num_validators: 10        # Number of validators in source chain
+  bft_threshold: 0.67       # BFT threshold (2/3+)
+  
+zkp_circuit:
+  num_signatures: 10        # Number of validator signatures to verify
+  batch_size: 1             # Batch multiple proofs
+  constraint_count_estimate: 50000  # Estimated R1CS constraints
+  
+prover:
+  num_rounds: 5             # Number of benchmark rounds
+  warmup_rounds: 1          # Warmup iterations
+  
+verification:
+  # Gas estimation model parameters
+  base_gas: 21000           # Base transaction cost
+  field_op_gas: 6           # Per field operation
+  hash_gas: 30              # Per hash operation
+  signature_verify_gas: 3000  # Per signature verification
+  pairing_equiv_gas: 180000   # Equivalent pairing operation
+  
+output:
+  save_proof: true
+  generate_plots: true
+  verbose: true
+
+

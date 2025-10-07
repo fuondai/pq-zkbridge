@@ -1,0 +1,47 @@
+# Full experiment configuration for PQ-ZKBridge
+# Comprehensive evaluation with production-grade parameters
+
+experiment:
+  name: "pq_zkbridge_full"
+  description: "Full-scale benchmark with production parameters"
+  
+lattice_params:
+  # Dilithium-5 style parameters (NIST Level 5)
+  n: 256                    # Ring dimension (polynomial degree)
+  q: 8380417                # Modulus
+  d: 13                     # Dropped bits
+  gamma1: 524288            # Challenge range
+  gamma2: 261888            # Low-order rounding range
+  k: 8                      # Module rank (rows) - increased
+  l: 7                      # Module rank (cols) - increased
+  eta: 2                    # Secret key range
+  beta: 120                 # Maximum coefficient of w1
+  omega: 75                 # Weight of c
+  
+consensus:
+  num_validators: 500       # Large validator set
+  bft_threshold: 0.67       # BFT threshold (2/3+)
+  
+zkp_circuit:
+  num_signatures: 334       # ceil(500 * 0.67) signatures to verify
+  batch_size: 10            # Batch 10 proofs for amortization
+  constraint_count_estimate: 1500000  # Estimated R1CS constraints
+  
+prover:
+  num_rounds: 10            # More rounds for statistical significance
+  warmup_rounds: 2          # Warmup iterations
+  
+verification:
+  # Gas estimation model parameters
+  base_gas: 21000           # Base transaction cost
+  field_op_gas: 6           # Per field operation
+  hash_gas: 30              # Per hash operation
+  signature_verify_gas: 3000  # Per signature verification
+  pairing_equiv_gas: 180000   # Equivalent pairing operation
+  
+output:
+  save_proof: true
+  generate_plots: true
+  verbose: true
+
+

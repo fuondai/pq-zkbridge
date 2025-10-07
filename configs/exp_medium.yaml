@@ -1,0 +1,48 @@
+# Medium experiment configuration for PQ-ZKBridge
+# Provides intermediate data point for scalability analysis
+
+experiment:
+  name: "pq_zkbridge_medium"
+  description: "Medium-scale benchmark for scalability analysis"
+  
+lattice_params:
+  # Dilithium-3 style parameters (NIST Level 3)
+  n: 256                    # Ring dimension (polynomial degree)
+  q: 8380417                # Modulus
+  d: 13                     # Dropped bits
+  gamma1: 262144            # Challenge range
+  gamma2: 190464            # Low-order rounding range
+  k: 6                      # Module rank (rows)
+  l: 5                      # Module rank (cols)
+  eta: 2                    # Secret key range
+  beta: 100                 # Maximum coefficient of w1
+  omega: 78                 # Weight of c
+  
+consensus:
+  num_validators: 100       # Medium validator set
+  bft_threshold: 0.67       # BFT threshold (2/3+)
+  
+zkp_circuit:
+  num_signatures: 67        # ceil(100 * 0.67) signatures to verify
+  batch_size: 5             # Batch 5 proofs for amortization
+  constraint_count_estimate: 350000  # Estimated R1CS constraints
+  
+prover:
+  num_rounds: 10            # Number of benchmark rounds
+  warmup_rounds: 2          # Warmup iterations
+  
+verification:
+  # Gas estimation model parameters
+  base_gas: 21000           # Base transaction cost
+  field_op_gas: 6           # Per field operation
+  hash_gas: 30              # Per hash operation
+  signature_verify_gas: 3000  # Per signature verification
+  pairing_equiv_gas: 180000   # Equivalent pairing operation
+  
+output:
+  save_proof: true
+  generate_plots: true
+  verbose: true
+
+
+
