@@ -1,6 +1,6 @@
 # PQ-ZKBridge: Complete Project Knowledge & Workflow
 
-## 📋 Table of Contents
+## Table of Contents
 
 1. [Project Overview](#project-overview)
 2. [Architecture & Design](#architecture--design)
@@ -16,7 +16,7 @@
 
 ---
 
-## 🎯 Project Overview
+## Project Overview
 
 **PQ-ZKBridge** is an end-to-end experimental framework for measuring Post-Quantum Zero-Knowledge Bridge performance metrics. It implements a cross-chain bridge that uses lattice-based cryptography (post-quantum secure) combined with zero-knowledge proofs to verify blockchain consensus across chains.
 
@@ -29,9 +29,9 @@ Traditional bridges either:
 
 **PQ-ZKBridge combines both advantages:**
 
-- ✅ Post-quantum secure (lattice-based cryptography)
-- ✅ Efficient verification (zero-knowledge proofs)
-- ✅ Scalable (proof size nearly independent of validator count)
+- Post-quantum secure (lattice-based cryptography)
+- Efficient verification (zero-knowledge proofs)
+- Scalable (proof size nearly independent of validator count)
 
 ### Core Metrics Measured
 
@@ -94,7 +94,7 @@ Traditional bridges either:
 
 ---
 
-## 🧩 Core Components
+## Core Components
 
 ### 1. Lattice Cryptography (`lattice_crypto.py`)
 
@@ -152,7 +152,7 @@ Measures: NTT forward/inverse, polynomial multiplication, commitment operations.
 - Fast development and debugging
 - Not for production or paper results
 
-#### `zkp_production.py` - **Production Implementation** ⭐
+#### `zkp_production.py` - **Production Implementation**
 
 **Use this for Q1 paper submissions!**
 
@@ -344,7 +344,7 @@ ablation_commitment_schemes(num_ops=100)
 
 ---
 
-## 🔄 Workflow & Execution
+## Workflow & Execution
 
 ### Typical Experiment Workflow
 
@@ -384,7 +384,7 @@ ablation_commitment_schemes(num_ops=100)
 
 ---
 
-## 🚀 Workflow & Execution
+## Workflow & Execution
 
 ### Quick Start Commands
 
@@ -486,7 +486,7 @@ results/comprehensive_comparison_20251012/
 
 ---
 
-## 📊 Module Descriptions
+## Module Descriptions
 
 ### Detailed Module Breakdown
 
@@ -760,7 +760,7 @@ plt.rcParams.update({
 
 ---
 
-## 🌊 Data Flow
+## Data Flow
 
 ### End-to-End Data Flow Diagram
 
@@ -860,7 +860,7 @@ plt.rcParams.update({
 
 ---
 
-## ⚙️ Configuration System
+## Configuration System
 
 ### Configuration Files
 
@@ -972,7 +972,7 @@ prover:
 
 ---
 
-## 🔬 Experimental Methodology
+## Experimental Methodology
 
 ### Scientific Approach
 
@@ -1044,7 +1044,7 @@ def benchmark_system(num_rounds=10):
 
 ---
 
-## 📊 Baseline Comparisons
+## Baseline Comparisons
 
 ### Comparison Matrix
 
@@ -1088,7 +1088,7 @@ def benchmark_system(num_rounds=10):
 
 ---
 
-## 📈 Output & Results
+## Output & Results
 
 ### Result Files
 
@@ -1230,7 +1230,7 @@ Gas Cost Breakdown:
 
 ---
 
-## 🛠️ Development Guide
+## Development Guide
 
 ### Project Structure Best Practices
 
@@ -1464,7 +1464,7 @@ class NTT:
 
 ---
 
-## 📚 References & Further Reading
+## References & Further Reading
 
 ### Key Papers
 
@@ -1518,7 +1518,7 @@ docker run -v $(pwd)/results:/app/results pq-zkbridge --config configs/exp_small
 
 ---
 
-## 🎓 Academic Usage
+## Academic Usage
 
 ### Citing This Framework
 
@@ -1569,7 +1569,7 @@ Light Client (PQ) & -- & -- & 600k & \checkmark \\
 
 ---
 
-## 🔧 Troubleshooting
+## Troubleshooting
 
 ### Common Issues
 
@@ -1627,7 +1627,7 @@ pip install matplotlib
 
 ---
 
-## 📝 Changelog & Roadmap
+## Changelog & Roadmap
 
 ### Current Version: 0.1.0
 
@@ -1661,7 +1661,7 @@ pip install matplotlib
 
 ---
 
-## 🎯 Quick Reference
+## Quick Reference
 
 ### File Purpose at a Glance
 
@@ -1713,7 +1713,7 @@ ls results/pq_zkbridge_*
 
 ---
 
-## 🌟 Best Practices Summary
+## Best Practices Summary
 
 1. **Always use `zkp_production.py`** for results (not `zkp_prover.py`)
 2. **Include warmup rounds** before benchmarking
@@ -1725,13 +1725,3 @@ ls results/pq_zkbridge_*
 8. **Cite original papers** (Dilithium, Groth16, zkBridge)
 9. **Reproducibility**: timestamp, seed, environment
 10. **Open source**: share code, data, and methodology
-
----
-
-**Document Version**: 1.0  
-**Last Updated**: October 12, 2025  
-**Maintained by**: PQ-ZKBridge Development Team
-
-For questions, issues, or contributions, please open a GitHub issue.
-
-**Happy Experimenting! 🚀**
